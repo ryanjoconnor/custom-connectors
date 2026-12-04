@@ -100,7 +100,7 @@ REDUCED_MOTION = ("@media (prefers-reduced-motion: reduce){.anim{animation:none!
 
 
 def agent_hero(*, card, eyebrow_fill, label, name, subtitle, numeral, right, css="", title, desc,
-               W=1280, H=600, grain_opacity=0.09, name_size=108, fg=PAPER):
+               W=1280, H=600, grain_opacity=0.09, name_size=108, fg=PAPER, eyebrow="AI AGENTS I BUILT"):
     """The site's agent-card anatomy on the left, an agent-specific picture on the right.
 
     `right` is SVG markup drawn in the right-hand half (x from 648). `fg` is the card's
@@ -116,7 +116,7 @@ def agent_hero(*, card, eyebrow_fill, label, name, subtitle, numeral, right, css
     b = [f"<defs>{grain(opacity=grain_opacity)}<clipPath id='c'><rect width='{W}' height='{H}' rx='28'/></clipPath></defs>",
          f"<g clip-path='url(#c)'><rect width='{W}' height='{H}' fill='{card}'/><rect width='{W}' height='{H}' filter='url(#grain)'/></g>",
          f"<rect x='.5' y='.5' width='{W-1}' height='{H-1}' rx='28' fill='none' stroke='{p}' stroke-opacity='.10'/>",
-         text(72, 78, "AI AGENTS I BUILT", size=15, weight=700, fill=eyebrow_fill, ls=2.4),
+         text(72, 78, eyebrow, size=15, weight=700, fill=eyebrow_fill, ls=2.4),
          text(72, 128, label, size=17, weight=700, fill=p, ls=2.6, opacity=.82),
          f"<line x1='72' y1='148' x2='552' y2='148' stroke='{p}' stroke-opacity='.28'/>",
          nl,
