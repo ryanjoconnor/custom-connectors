@@ -4,10 +4,7 @@ Custom Connectors are the eight connectors my Claude sessions use to work in my 
 
 > **Published as a write-up, with excerpts.** The connectors hold the keys to my accounts, so their own repositories stay private. [excerpts/](excerpts/) has five pieces of their code, copied with the logic unchanged, and 36 tests you can run with nothing installed.
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://github.com/ryanjoconnor/custom-connectors/raw/main/assets/stats-dark.svg">
-  <img src="assets/stats-light.svg" alt="8 connectors: 6 Google, HubSpot and LinkedIn. 101 tools across three codebases. 6 Google accounts served by one codebase. 1 command sets up a second computer. 0 keys in Git, across 36 commits." width="100%">
-</picture>
+<img src="assets/stats.svg" alt="8 connectors: 6 Google, HubSpot and LinkedIn. 101 tools across three codebases. 6 Google accounts served by one codebase. 1 command sets up a second computer. 0 keys in Git, across 36 commits." width="100%">
 
 <details>
 <summary><b>The systems, and the rest of the numbers</b></summary>
@@ -32,10 +29,7 @@ Three rules came with that: an agent must always know which account it is in, a 
 
 ## One codebase, six accounts
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://github.com/ryanjoconnor/custom-connectors/raw/main/assets/accounts-dark.svg">
-  <img src="assets/accounts-light.svg" alt="One codebase, six accounts. On the left, one copy of the Google connector's code: the core with Gmail and Calendar, 21 tools; Gmail extras, 9; Calendar extras, 3; Drive, Docs and Sheets, 15; Contacts and Tasks, 7; and, dashed, Analytics and Tag Manager, 13, loaded only where its switch is on. That one copy fans out to six entries in the app's config: Work, Personal, Podcast, Ski club, Startup and Household, each with its own sign-in and an Analytics switch, on for four and off for two. On the right, what an agent sees: the connector's instructions open with ACCOUNT: Work. Every tool here reads from and sends as this account only. A result reads Message sent successfully, tagged Work." width="100%">
-</picture>
+<img src="assets/accounts.svg" alt="One codebase, six accounts. On the left, one copy of the Google connector's code: the core with Gmail and Calendar, 21 tools; Gmail extras, 9; Calendar extras, 3; Drive, Docs and Sheets, 15; Contacts and Tasks, 7; and, dashed, Analytics and Tag Manager, 13, loaded only where its switch is on. That one copy fans out to six entries in the app's config: Work, Personal, Podcast, Ski club, Startup and Household, each with its own sign-in and an Analytics switch, on for four and off for two. On the right, what an agent sees: the connector's instructions open with ACCOUNT: Work. Every tool here reads from and sends as this account only. A result reads Message sent successfully, tagged Work." width="100%">
 
 The Google connector is one program with a core and five modules. Each module hands its tools to the core and never reaches into it, so a new family of tools is a new file, not an edit to a 2,000-line one. The Analytics and Tag Manager module loads only where an account's sign-in granted those permissions.
 
@@ -45,10 +39,7 @@ Adding an account is one command. It signs the account in through the browser, c
 
 ## The Terminal bridge
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://github.com/ryanjoconnor/custom-connectors/raw/main/assets/bridge-dark.svg">
-  <img src="assets/bridge-light.svg" alt="The Terminal bridge. A Claude Code session started from Terminal reads Terminal's list, one line per connector and no keys. The gate asks who is asking. The connector then reads the desktop app's entry at the moment it starts; the app's config holds the keys, read and never copied, and if the app dropped the entry, the newest saved copy is used. Then it becomes the connector, the same program with the same keys. Under the gate: the desktop app started it, a person at a terminal, a script that opted in, all allowed; nobody watching, refused. The first try put these lines where desktop sessions read them too, and each new session started 7 or 8 servers of its own; fixed the same day. Every start and refusal is one line in a log, with no secret in it." width="100%">
-</picture>
+<img src="assets/bridge.svg" alt="The Terminal bridge. A Claude Code session started from Terminal reads Terminal's list, one line per connector and no keys. The gate asks who is asking. The connector then reads the desktop app's entry at the moment it starts; the app's config holds the keys, read and never copied, and if the app dropped the entry, the newest saved copy is used. Then it becomes the connector, the same program with the same keys. Under the gate: the desktop app started it, a person at a terminal, a script that opted in, all allowed; nobody watching, refused. The first try put these lines where desktop sessions read them too, and each new session started 7 or 8 servers of its own; fixed the same day. Every start and refusal is one line in a log, with no secret in it." width="100%">
 
 Until 19 November 2026, a Claude session started from Terminal had none of these connectors: the desktop app and Claude Code keep separate lists. Copying the entries across would have meant copying the keys, and a copied HubSpot key had already gone stale that way once. So Terminal's list holds no keys at all. Each line starts a small stand-in that, at the moment the connector starts, reads the desktop app's live entry and then becomes the real program with the real keys. A renewed sign-in reaches Terminal by itself.
 
@@ -58,10 +49,7 @@ The first version, that morning, put these lines in a list the desktop app's ses
 
 ## A second computer in one command
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://github.com/ryanjoconnor/custom-connectors/raw/main/assets/second-dark.svg">
-  <img src="assets/second-light.svg" alt="A second computer: one command sets it up, with its own keys, never a copy. Guard: it stops if the scheduled jobs are on this computer. Fetch: the connectors, the skills and my rules, from GitHub. Build: each connector from its lock file. Sign in: its own keys, and the main Mac's key is refused. Register: Terminal's list of connectors. Prove it: it starts all 8 and makes one read-only call each. Once, on the main Mac, the app keys go into one file locked with a passphrase and carried by AirDrop to the sign-in step: app keys only, no account's sign-in. Then each Claude session start pulls updates, at most every 10 minutes." width="100%">
-</picture>
+<img src="assets/second.svg" alt="A second computer: one command sets it up, with its own keys, never a copy. Guard: it stops if the scheduled jobs are on this computer. Fetch: the connectors, the skills and my rules, from GitHub. Build: each connector from its lock file. Sign in: its own keys, and the main Mac's key is refused. Register: Terminal's list of connectors. Prove it: it starts all 8 and makes one read-only call each. Once, on the main Mac, the app keys go into one file locked with a passphrase and carried by AirDrop to the sign-in step: app keys only, no account's sign-in. Then each Claude session start pulls updates, at most every 10 minutes." width="100%">
 
 One script, standard library only, brings a new computer to the same connectors, skills and rules as my main Mac, signed in with that computer's own keys:
 

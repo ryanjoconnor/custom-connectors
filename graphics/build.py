@@ -417,9 +417,8 @@ def second(theme):
 if __name__ == "__main__":
     out = pathlib.Path(OUT)
     write(out / "hero.svg", hero())
-    for th in ("light", "dark"):
-        write(out / f"stats-{th}.svg", stats(th))
-        write(out / f"accounts-{th}.svg", accounts(th))
-        write(out / f"bridge-{th}.svg", bridge(th))
-        write(out / f"second-{th}.svg", second(th))
+    write_themed(out / "stats.svg", stats)
+    write_themed(out / "accounts.svg", accounts)
+    write_themed(out / "bridge.svg", bridge)
+    write_themed(out / "second.svg", second)
     print("wrote", sorted(p.name for p in out.glob("*.svg")))
