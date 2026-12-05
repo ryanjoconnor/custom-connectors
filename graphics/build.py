@@ -107,19 +107,6 @@ def hero():
 
 # ---------------------------------------------------------------- stats
 
-def stats(theme):
-    return stat_strip(theme, [
-        ("8", None, ["connectors: 6 Google,", "HubSpot and LinkedIn"]),
-        ("101", None, ["tools across three", "codebases"]),
-        ("6", None, ["Google accounts served", "by one codebase"]),
-        ("1", None, ["command sets up a", "second computer"]),
-        ("0", None, ["keys in Git, across", "36 commits"]),
-    ], title="The connectors at a glance",
-        desc="8 connectors: 6 Google, HubSpot and LinkedIn. 101 tools across three codebases. 6 Google accounts served by one "
-             "codebase. 1 command sets up a second computer. 0 keys in Git, across 36 commits.")
-
-
-# ---------------------------------------------------------------- one codebase, six accounts
 
 MODULES = [
     ("google_mcp_server.py", "Gmail and Calendar, the core", 21, False),
@@ -417,7 +404,6 @@ def second(theme):
 if __name__ == "__main__":
     out = pathlib.Path(OUT)
     write(out / "hero.svg", hero())
-    write_themed(out / "stats.svg", stats)
     write_themed(out / "accounts.svg", accounts)
     write_themed(out / "bridge.svg", bridge)
     write_themed(out / "second.svg", second)

@@ -4,10 +4,8 @@ Custom Connectors are the eight connectors my Claude sessions use to work in my 
 
 > **Published as a write-up, with excerpts.** The connectors hold the keys to my accounts, so their own repositories stay private. [excerpts/](excerpts/) has five pieces of their code, copied with the logic unchanged, and 36 tests you can run with nothing installed.
 
-<img src="assets/stats.svg" alt="8 connectors: 6 Google, HubSpot and LinkedIn. 101 tools across three codebases. 6 Google accounts served by one codebase. 1 command sets up a second computer. 0 keys in Git, across 36 commits." width="100%">
-
 <details>
-<summary><b>The systems, and the rest of the numbers</b></summary>
+<summary><b>The systems, and the details</b></summary>
 
 | | |
 |---|---|
