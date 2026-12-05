@@ -96,7 +96,7 @@ def hero():
         b.append(text(ex + 26, y + 21, sub, size=13, weight=500, fill=MUTED))
     b.append(text(662, 548, "Every one runs on my Mac. No key is in Git.", size=15, weight=500, fill=ink, opacity=.55))
     return agent_hero(card=PAPER, fg=INK, eyebrow_fill=RED, label="PLUMBING", name=["Custom", "Connectors"], name_size=88,
-                      subtitle=["Eight connectors I built so my", "agents can do the actual work."], numeral="05",
+                      subtitle=["Eight connectors I built so my", "agents can do the actual work."],
                       right="\n".join(b), css=FLOW_CSS,
                       title="Custom Connectors: eight connectors I built so my agents can do the actual work.",
                       desc="Pipes run from Claude, in the desktop app and in Terminal, to eight connectors. One pipe goes to a single "
